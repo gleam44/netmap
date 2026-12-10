@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NetMap — 弱電網路拓撲產生器</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Cpath d='M8 24V8h4l8 10V8h4v16h-4L12 14v10z' fill='white'/%3E%3C/svg%3E"
+    />
+    <meta name="description" content="輸入 Router 與各設備的埠位，自動產生工程示意圖，一鍵貼進 PowerPoint。" />
+    <script type="module" crossorigin src="./assets/index-B3dZANSd.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-733vvRZQ.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      // 直接雙擊 dist/index.html 時，瀏覽器會擋掉 file:// 的模組程式，
+      // 畫面會空白。這裡優雅地說明原因與解法（正常部署時完全不會出現）。
+      if (location.protocol === 'file:') {
+        addEventListener('load', function () {
+          setTimeout(function () {
+            var root = document.getElementById('root')
+            if (root && !root.children.length) {
+              root.innerHTML =
+                '<div style="max-width:600px;margin:12vh auto;padding:28px;font:15px/1.75 system-ui,\'Microsoft JhengHei\',sans-serif;color:#0f172a;border:1px solid #dbe3ee;border-radius:14px;background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.08)">' +
+                '<div style="font-size:20px;font-weight:800;margin-bottom:8px">請用網站開啟（或改開離線版）</div>' +
+                '<p style="margin:0 0 10px;color:#475569">直接雙擊 <b>index.html</b> 時，瀏覽器會基於安全理由擋掉本頁的程式，所以畫面是空白的，檔案本身沒有壞。</p>' +
+                '<p style="margin:0 0 6px"><b>方法一（建議）</b>：把整個 <b>dist</b> 資料夾放到 IIS / Nginx，用網址開啟。</p>' +
+                '<p style="margin:0"><b>方法二（單機）</b>：改開同一個資料夾裡的 <b>netmap-offline.html</b>，它可以雙擊直接用。</p>' +
+                '</div>'
+            }
+          }, 600)
+        })
+      }
+    </script>
+  </body>
+</html>
